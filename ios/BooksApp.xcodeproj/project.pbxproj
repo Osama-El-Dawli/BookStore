@@ -12,6 +12,11 @@
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		3CA75CBFDE0941D6A3385F4E /* Cairo-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B8126639424F469895CB7353 /* Cairo-Bold.ttf */; };
+		B668D21F0A3740A3912BAE67 /* Cairo-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 08BD5CB643B745C4A5574373 /* Cairo-Medium.ttf */; };
+		E6F9A43AA42B4111AC793604 /* Cairo-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B3D0FD76C40142A5BC8CD791 /* Cairo-Regular.ttf */; };
+		F0E4B338132F46898A7D1465 /* Cairo-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2EBD6E1E087A401CB0A64402 /* Cairo-SemiBold.ttf */; };
+		3A8537411139442F8064F63F /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = CE721E19B6964FA79B39D352 /* Config.xcconfig */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +31,11 @@
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = BooksApp/SceneDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = BooksApp/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		B8126639424F469895CB7353 /* Cairo-Bold.ttf */ = {isa = PBXFileReference; name = "Cairo-Bold.ttf"; path = "../src/assets/fonts/Cairo-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		08BD5CB643B745C4A5574373 /* Cairo-Medium.ttf */ = {isa = PBXFileReference; name = "Cairo-Medium.ttf"; path = "../src/assets/fonts/Cairo-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B3D0FD76C40142A5BC8CD791 /* Cairo-Regular.ttf */ = {isa = PBXFileReference; name = "Cairo-Regular.ttf"; path = "../src/assets/fonts/Cairo-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		2EBD6E1E087A401CB0A64402 /* Cairo-SemiBold.ttf */ = {isa = PBXFileReference; name = "Cairo-SemiBold.ttf"; path = "../src/assets/fonts/Cairo-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		CE721E19B6964FA79B39D352 /* Config.xcconfig */ = {isa = PBXFileReference; name = "Config.xcconfig"; path = "Config.xcconfig"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = text.xcconfig; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,11 +82,13 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				CE721E19B6964FA79B39D352 /* Config.xcconfig */,
 				13B07FAE1A68108700A75B9A /* BooksApp */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				395232AD909549BFBE5680A9 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -99,6 +111,18 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		395232AD909549BFBE5680A9 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				B8126639424F469895CB7353 /* Cairo-Bold.ttf */,
+				08BD5CB643B745C4A5574373 /* Cairo-Medium.ttf */,
+				B3D0FD76C40142A5BC8CD791 /* Cairo-Regular.ttf */,
+				2EBD6E1E087A401CB0A64402 /* Cairo-SemiBold.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -160,8 +184,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3A8537411139442F8064F63F /* Config.xcconfig in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				3CA75CBFDE0941D6A3385F4E /* Cairo-Bold.ttf in Resources */,
+				B668D21F0A3740A3912BAE67 /* Cairo-Medium.ttf in Resources */,
+				E6F9A43AA42B4111AC793604 /* Cairo-Regular.ttf in Resources */,
+				F0E4B338132F46898A7D1465 /* Cairo-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -385,6 +414,7 @@
 				SDKROOT = iphoneos;
 			};
 			name = Debug;
+			baseConfigurationReference = CE721E19B6964FA79B39D352 /* Config.xcconfig */;
 		};
 		83CBBA211A601CBA00E9B192 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -451,6 +481,7 @@
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
+			baseConfigurationReference = CE721E19B6964FA79B39D352 /* Config.xcconfig */;
 		};
 /* End XCBuildConfiguration section */
 
