@@ -11,6 +11,7 @@ import { FlashList } from '@shopify/flash-list';
 import { CairoMedium, CairoSemiBold } from '../../../utils/fonts';
 import { useAppTheme } from '../../../theme/ThemeContext';
 import { useGetBooksQuery } from '../redux/booksApi';
+import { useNavigation } from '@react-navigation/native';
 
 export default function BooksList({ q }) {
   const { colors } = useAppTheme();
@@ -21,6 +22,7 @@ export default function BooksList({ q }) {
     error,
     refetch,
   } = useGetBooksQuery({ q });
+  const nav = useNavigation();
 
   if (isLoading) {
     return (
@@ -57,17 +59,25 @@ export default function BooksList({ q }) {
             No books found
           </Text>
         }
-        renderItem={({ item }) => <BookItem book={item} />}
+        renderItem={({ item }) => (
+          <Pressable
+            onPress={() => {
+              nav.navigate('bookDetails', { book: item });
+            }}
+          >
+            <BookItem width={120} height={180} book={item} />
+          </Pressable>
+        )}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { marginTop: 35, height: 300 },
+  container: { marginTop: 35, marginBottom: 30 },
   center: {
+    height: 200,
     marginTop: 35,
-    height: 300,
     alignItems: 'center',
     justifyContent: 'center',
   },

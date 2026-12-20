@@ -6,9 +6,9 @@ export const booksApi = createApi({
   baseQuery: axiosBaseQuery(),
   endpoints: builder => ({
     getBooks: builder.query({
-      query: ({ q = 'all', startIndex = 0, maxResults = 20 } = {}) => ({
+      query: ({ q }) => ({
         url: '/volumes',
-        params: { q, startIndex, maxResults },
+        params: { q },
       }),
       transformResponse: res =>
         (res.items ?? []).map(item => ({
