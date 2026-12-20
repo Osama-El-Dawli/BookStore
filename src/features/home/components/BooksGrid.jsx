@@ -12,6 +12,7 @@ import { useGetBooksQuery } from '../redux/booksApi';
 import { useAppTheme } from '../../../theme/ThemeContext';
 import { CairoMedium, CairoSemiBold } from '../../../utils/fonts';
 import { useNavigation } from '@react-navigation/native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
 export default function BooksGrid({ q, headerList }) {
   const {
@@ -57,15 +58,17 @@ export default function BooksGrid({ q, headerList }) {
         numColumns={2}
         data={books}
         keyExtractor={item => item.id}
-        renderItem={({ item }) => (
-          <Pressable
-            onPress={() => {
-              nav.navigate('bookDetails', { book: item });
-            }}
-            style={styles.cell}
-          >
-            <BookItem book={item} style={styles.gridItem} />
-          </Pressable>
+        renderItem={({ item, index }) => (
+          <Animated.View entering={FadeInDown.springify().duration(600).delay(100* index)}>
+            <Pressable
+              onPress={() => {
+                nav.navigate('bookDetails', { book: item });
+              }}
+              style={styles.cell}
+            >
+              <BookItem book={item} style={styles.gridItem} />
+            </Pressable>
+          </Animated.View>
         )}
       />
     </View>

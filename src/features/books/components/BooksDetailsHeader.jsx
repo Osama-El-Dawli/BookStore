@@ -17,11 +17,11 @@ export default function BooksDetailsHeader({ book }) {
 
   return (
     <View style={styles.container}>
-      <Pressable onPress={() => nav.goBack()}>
+      <Pressable hitSlop={8} onPress={() => nav.goBack()}>
         <Icon color={colors.title} name={'arrow-back'} size={28} />
       </Pressable>
       <Text style={[styles.title, { color: colors.title }]}>Book Details</Text>
-      <Pressable onPress={() => dispatch(toggleSave(book))}>
+      <Pressable hitSlop={8} onPress={() => dispatch(toggleSave(book))}>
         <Icon
           color={colors.primary}
           name={isSaved ? 'bookmark' : 'bookmark-border'}

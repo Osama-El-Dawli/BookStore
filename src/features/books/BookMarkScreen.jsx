@@ -9,6 +9,7 @@ import BookItem from '../../components/BookItem';
 import { useAppTheme } from '../../theme/ThemeContext';
 import { CairoMedium, CairoSemiBold } from '../../utils/fonts';
 import SaveButton from './components/SaveButton';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
 export default function BookMarkScreen() {
   const { colors } = useAppTheme();
@@ -38,16 +39,20 @@ export default function BookMarkScreen() {
           numColumns={2}
           data={books}
           keyExtractor={item => item.id}
-          renderItem={({ item }) => (
-            <Pressable
-              onPress={() => nav.navigate('bookDetails', { book: item })}
-              style={styles.cell}
+          renderItem={({ item, index }) => (
+            <Animated.View
+              entering={FadeInDown.springify().duration(600).delay(100 * index)}
             >
-              <View style={styles.card}>
-                <BookItem book={item} style={styles.gridItem} />
-                <SaveButton book={item} />
-              </View>
-            </Pressable>
+              <Pressable
+                onPress={() => nav.navigate('bookDetails', { book: item })}
+                style={styles.cell}
+              >
+                <View style={styles.card}>
+                  <BookItem book={item} style={styles.gridItem} />
+                  <SaveButton book={item} />
+                </View>
+              </Pressable>
+            </Animated.View>
           )}
         />
       )}

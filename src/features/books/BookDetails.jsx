@@ -12,6 +12,7 @@ import BooksDetailsHeader from './components/BooksDetailsHeader';
 import { useRoute } from '@react-navigation/native';
 import { CairoMedium, CairoRegular, CairoSemiBold } from '../../utils/fonts';
 import { useAppTheme } from '../../theme/ThemeContext';
+import Animated, { FadeInDown, FadeInLeft } from 'react-native-reanimated';
 
 export default function BookDetails() {
   const { params } = useRoute();
@@ -22,7 +23,7 @@ export default function BookDetails() {
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <BooksDetailsHeader book={book} />
-        <View style={styles.book}>
+        <Animated.View entering={FadeInLeft.duration(600)} style={styles.book}>
           <Image
             width={220}
             height={300}
@@ -44,8 +45,8 @@ export default function BookDetails() {
               ⭐ {book.rating}
             </Text>
           </View>
-        </View>
-        <View>
+        </Animated.View>
+        <Animated.View entering={FadeInDown.duration(600)}>
           <Text
             style={[
               styles.rate,
@@ -81,7 +82,7 @@ export default function BookDetails() {
             originally intended for adu lts but is often read by adolescents for
             its theme of angst, alienation and as a critique......
           </Text>
-        </View>
+        </Animated.View>
         <View style={styles.btns}>
           <Pressable
             style={[

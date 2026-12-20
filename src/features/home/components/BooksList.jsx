@@ -12,6 +12,7 @@ import { CairoMedium, CairoSemiBold } from '../../../utils/fonts';
 import { useAppTheme } from '../../../theme/ThemeContext';
 import { useGetBooksQuery } from '../redux/booksApi';
 import { useNavigation } from '@react-navigation/native';
+import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 
 export default function BooksList({ q }) {
   const { colors } = useAppTheme();
@@ -59,14 +60,20 @@ export default function BooksList({ q }) {
             No books found
           </Text>
         }
-        renderItem={({ item }) => (
-          <Pressable
-            onPress={() => {
-              nav.navigate('bookDetails', { book: item });
-            }}
+        renderItem={({ item, index }) => (
+          <Animated.View
+            entering={FadeInRight.springify()
+              .duration(600)
+              .delay(300 * index)}
           >
-            <BookItem width={120} height={180} book={item} />
-          </Pressable>
+            <Pressable
+              onPress={() => {
+                nav.navigate('bookDetails', { book: item });
+              }}
+            >
+              <BookItem width={120} height={180} book={item} />
+            </Pressable>
+          </Animated.View>
         )}
       />
     </View>
