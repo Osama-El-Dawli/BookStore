@@ -5,17 +5,13 @@ import { useAppTheme } from '../../../theme/ThemeContext';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export default function HomeHeader() {
-  const { colors, setMode } = useAppTheme();
-  const [enabled, setEnabled] = useState(false);
+  const { colors, setMode, isDark } = useAppTheme();
   return (
     <View style={styles.container}>
       <View style={styles.topBar}>
         <Switch
-          value={enabled}
-          onChange={() => {
-            setMode(enabled ? 'light' : 'dark');
-            setEnabled(!enabled);
-          }}
+          value={isDark}
+          onValueChange={value => setMode(value ? 'dark' : 'light')}
           trackColor={{ true: colors.primary, false: '#e4e4e4' }}
           thumbColor={colors.label}
         />
