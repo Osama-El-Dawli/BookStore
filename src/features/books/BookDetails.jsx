@@ -95,6 +95,7 @@ export default function BookDetails() {
             <Text style={[styles.btnText]}>Preview</Text>
           </Pressable>
           <Pressable
+            onPress={() => nav.navigate('editBook')}
             style={[
               styles.btn,
               {

@@ -1,6 +1,7 @@
 import TabsNav from './TabsNav';
 import BookDetails from '../features/books/BookDetails';
 import BookPreview from '../features/books/BookPreview';
+import EditBook from '../features/books/EditBook';
 
 export const screens = [
   {
@@ -14,5 +15,9 @@ export const screens = [
   {
     name: 'bookPreview',
     component: BookPreview,
+  },
+  {
+    name: 'editBook',
+    component: EditBook,
   },
 ];
