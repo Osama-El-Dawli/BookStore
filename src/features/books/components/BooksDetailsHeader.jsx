@@ -4,11 +4,16 @@ import { CairoSemiBold } from '../../../utils/fonts';
 import { useAppTheme } from '../../../theme/ThemeContext';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useNavigation } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleSave } from '../redux/savedSlice';
 
-export default function BooksDetailsHeader() {
+export default function BooksDetailsHeader({ book }) {
   const { colors } = useAppTheme();
-  const [saved, setSaved] = useState(false);
   const nav = useNavigation();
+  const dispatch = useDispatch();
+  const isSaved = useSelector(state =>
+    state.bookmark.books.some(b => b.id === book.id),
+  );
 
   return (
     <View style={styles.container}>
@@ -16,10 +21,10 @@ export default function BooksDetailsHeader() {
         <Icon color={colors.title} name={'arrow-back'} size={28} />
       </Pressable>
       <Text style={[styles.title, { color: colors.title }]}>Book Details</Text>
-      <Pressable onPress={() => setSaved(!saved)}>
+      <Pressable onPress={() => dispatch(toggleSave(book))}>
         <Icon
           color={colors.primary}
-          name={saved ? 'bookmark' : 'bookmark-border'}
+          name={isSaved ? 'bookmark' : 'bookmark-border'}
           size={28}
         />
       </Pressable>

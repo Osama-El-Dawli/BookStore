@@ -21,7 +21,7 @@ export default function BookDetails() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <BooksDetailsHeader />
+        <BooksDetailsHeader book={book} />
         <View style={styles.book}>
           <Image
             width={220}
