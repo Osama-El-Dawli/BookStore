@@ -9,7 +9,7 @@ import {
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BooksDetailsHeader from './components/BooksDetailsHeader';
-import { useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { CairoMedium, CairoRegular, CairoSemiBold } from '../../utils/fonts';
 import { useAppTheme } from '../../theme/ThemeContext';
 import Animated, { FadeInDown, FadeInLeft } from 'react-native-reanimated';
@@ -18,6 +18,7 @@ export default function BookDetails() {
   const { params } = useRoute();
   const { book } = params;
   const { colors, isDark } = useAppTheme();
+  const nav = useNavigation();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -85,6 +86,7 @@ export default function BookDetails() {
         </Animated.View>
         <View style={styles.btns}>
           <Pressable
+            onPress={() => nav.navigate('bookPreview', { pdf: book.pdf })}
             style={[
               styles.btn,
               { backgroundColor: colors.primary, marginEnd: 12 },

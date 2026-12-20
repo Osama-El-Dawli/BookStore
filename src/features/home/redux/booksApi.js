@@ -20,6 +20,7 @@ export const booksApi = createApi({
             'https://',
           ),
           rating: item.volumeInfo?.averageRating ?? 0,
+          pdf: item.volumeInfo?.previewLink.replace('http://', 'https://'),
         })),
     }),
   }),
