@@ -1,6 +1,7 @@
 import HomeScreen from '../features/home/HomeScreen';
 import BooksScreen from '../features/books/BooksScreen';
 import BookMarkScreen from '../features/books/BookMarkScreen';
+import EditLocalBook from '../features/Edit/EditLocalBook';
 
 export const tabs = [
   {
@@ -17,5 +18,10 @@ export const tabs = [
     name: 'bookmark',
     component: BookMarkScreen,
     icon: 'bookmark',
+  },
+  {
+    name: 'edit',
+    component: EditLocalBook,
+    icon: 'edit-document',
   },
 ];

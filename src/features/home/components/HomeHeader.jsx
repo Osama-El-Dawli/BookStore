@@ -15,12 +15,6 @@ export default function HomeHeader() {
           trackColor={{ true: colors.primary, false: '#e4e4e4' }}
           thumbColor={colors.label}
         />
-        <Icon
-          size={24}
-          name={'person'}
-          color={colors.title}
-          style={[styles.icon, { borderColor: colors.label }]}
-        />
       </View>
       <Text style={[styles.title, { color: colors.label }]}>
         Welcome back, Bunny!

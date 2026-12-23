@@ -1,11 +1,12 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Alert } from 'react-native';
 import React, { useState, useRef } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
-import { useAppTheme } from '../../theme/ThemeContext';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { CairoSemiBold } from '../../utils/fonts';
 import Pdf from 'react-native-pdf';
+import ReactNativeBlobUtil from 'react-native-blob-util';
+import { useAppTheme } from '../../theme/ThemeContext';
+import { CairoSemiBold } from '../../utils/fonts';
 import PdfAnnotator, { ToolBar, TOOLS } from './components/EditTools';
 import {
   getBookUri,
@@ -13,13 +14,46 @@ import {
   resetBook,
   ORIGINAL,
 } from '../../storage/bookStorage';
+import {addEditedBook} from '../../storage/localBooks'
 
 export default function EditBook() {
   const nav = useNavigation();
+  const route = useRoute();
+  const localUri = route.params?.uri;
   const { colors } = useAppTheme();
-  const [uri, setUri] = useState(getBookUri);
-  const [tool, setTool] = useState(null); // null = reading mode
+  const [uri, setUri] = useState(() => localUri ?? getBookUri());
+  const [tool, setTool] = useState(null);
   const currentPage = useRef(1);
+
+  const handleDone = async newUri => {
+    try {
+      if (newUri !== uri) {
+        if (localUri) {
+          const from = newUri.replace('file://', '');
+          const to = localUri.replace('file://', '');
+          await ReactNativeBlobUtil.fs.cp(from, to);
+          await ReactNativeBlobUtil.fs.unlink(from);
+          addEditedBook({ uri: localUri, name: route.params.name });
+        } else {
+          saveBookUri(newUri);
+          setUri(newUri);
+        }
+      }
+    } catch (error) {
+      console.log('Save error:', error);
+      Alert.alert('Error', 'Could not save your changes');
+    } finally {
+      setTool(null);
+    }
+  };
+
+  const handlePdfError = error => {
+    console.log('PDF error:', error);
+    if (!localUri && uri !== ORIGINAL) {
+      resetBook();
+      setUri(ORIGINAL);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -40,11 +74,7 @@ export default function EditBook() {
           page={currentPage.current}
           initialTool={tool}
           colors={colors}
-          onDone={newUri => {
-            if (newUri !== uri) saveBookUri(newUri);
-            setUri(newUri);
-            setTool(null);
-          }}
+          onDone={handleDone}
         />
       ) : (
         <>
@@ -52,13 +82,7 @@ export default function EditBook() {
             source={{ uri, cache: false }}
             page={currentPage.current}
             onPageChanged={page => (currentPage.current = page)}
-            onError={e => {
-              console.log('PDF error:', e);
-              if (uri !== ORIGINAL) {
-                resetBook();
-                setUri(ORIGINAL);
-              }
-            }}
+            onError={handlePdfError}
             style={styles.pdf}
           />
           <ToolBar
