@@ -14,7 +14,7 @@ import {
   resetBook,
   ORIGINAL,
 } from '../../storage/bookStorage';
-import {addEditedBook} from '../../storage/localBooks'
+import { addEditedBook } from '../../storage/localBooks';
 
 export default function EditBook() {
   const nav = useNavigation();
