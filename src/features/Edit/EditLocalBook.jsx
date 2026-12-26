@@ -1,4 +1,11 @@
-import { View, Text, StyleSheet, Pressable, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Pressable,
+  Alert,
+  ToastAndroid,
+} from 'react-native';
 import React, { useCallback, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -7,6 +14,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import {
   pick,
   keepLocalCopy,
+  saveDocuments,
   types,
   isErrorWithCode,
   errorCodes,
@@ -38,10 +46,6 @@ export default function EditLocalBook() {
         destination: 'documentDirectory',
       });
 
-      if (copy.status !== 'success') {
-        throw new Error(copy.copyError);
-      }
-
       const path = decodeURIComponent(copy.localUri.replace('file://', ''));
       openBook(`file://${path}`, name);
     } catch (error) {
@@ -52,8 +56,42 @@ export default function EditLocalBook() {
         return;
       }
       console.log(error);
-      Alert.alert('Error', 'Could not open this file');
+      ToastAndroid.show('Could not open this file', ToastAndroid.SHORT);
     }
+  };
+
+  const handleDownload = async item => {
+    try {
+      const path = item.uri.replace('file://', '');
+      const sourceUri = `file://${path
+        .split('/')
+        .map(encodeURIComponent)
+        .join('/')}`;
+
+      const [result] = await saveDocuments({
+        sourceUris: [sourceUri],
+        fileName: item.name,
+        mimeType: 'application/pdf',
+        copy: true,
+      });
+
+      ToastAndroid.show('Book saved successfully', ToastAndroid.SHORT);
+      // Alert.alert('Done', 'Book saved successfully');
+    } catch (error) {
+      if (
+        isErrorWithCode(error) &&
+        error.code === errorCodes.OPERATION_CANCELED
+      ) {
+        return;
+      }
+      console.log(error);
+      ToastAndroid.show('Could not save this file', ToastAndroid.SHORT);
+    }
+  };
+
+  const handleDelete = uri => {
+    removeEditedBook(uri);
+    setBooks(getEditedBooks());
   };
 
   const renderBook = ({ item }) => (
@@ -70,16 +108,18 @@ export default function EditLocalBook() {
           {new Date(item.editedAt).toLocaleDateString()}
         </Text>
       </View>
-      <Pressable
-        hitSlop={8}
-        onPress={() => {
-          removeEditedBook(item.uri);
-          setBooks(getEditedBooks());
-        }}
-      >
+      <Pressable hitSlop={8} onPress={() => handleDownload(item)}>
         <Icon
-          style={{ padding: 12 }}
-          name={'delete'}
+          style={styles.action}
+          name="download"
+          size={24}
+          color={colors.title}
+        />
+      </Pressable>
+      <Pressable hitSlop={8} onPress={() => handleDelete(item.uri)}>
+        <Icon
+          style={styles.action}
+          name="delete"
           size={24}
           color={colors.primary}
         />
@@ -128,13 +168,15 @@ const styles = StyleSheet.create({
   item: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 24,
     borderRadius: 12,
     marginBottom: 12,
   },
   info: { flex: 1, marginStart: 12 },
   name: { fontFamily: CairoMedium, fontSize: 16 },
   date: { fontFamily: CairoMedium, fontSize: 12 },
+  action: { padding: 4 },
   btn: {
     marginVertical: 24,
     borderRadius: 16,
