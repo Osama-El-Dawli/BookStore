@@ -5,15 +5,15 @@ import BookPreview from '../features/books/BookPreview';
 import EditBook from '../features/books/EditBook';
 
 export const screens = [
-  // {
-  //   name: 'edit',
-  //   component: EditLocalBook,
-  //   // icon: 'edit-document',
-  // },
   {
-    name: 'main',
-    component: TabsNav,
+    name: 'edit',
+    component: EditLocalBook,
+    // icon: 'edit-document',
   },
+  // {
+  //   name: 'main',
+  //   component: TabsNav,
+  // },
   {
     name: 'bookDetails',
     component: BookDetails,

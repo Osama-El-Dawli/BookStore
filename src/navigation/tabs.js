@@ -19,9 +19,9 @@ export const tabs = [
     component: BookMarkScreen,
     icon: 'bookmark',
   },
-  {
-    name: 'edit',
-    component: EditLocalBook,
-    icon: 'edit-document',
-  },
+  // {
+  //   name: 'edit',
+  //   component: EditLocalBook,
+  //   icon: 'edit-document',
+  // },
 ];
